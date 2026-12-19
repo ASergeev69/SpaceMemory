@@ -1,109 +1,101 @@
 import Foundation
 
-class Concentration {
-    var cards = [Card]()
-    private(set) var score = 0
-    private(set) var theme: GameTheme
-    private(set) var numberOfPairs: Int
-    private(set) var hintsRemaining = 1
-    
-    private var faceUpCardIndices: [Int] {
-        return cards.indices.filter { cards[$0].isFaceUp && !cards[$0].isMatched }
-    }
-    
-    private var indexOfOneAndOnlyFaceUpCard: Int? {
-        get {
-            let indices = faceUpCardIndices
-            return indices.count == 1 ? indices.first : nil
-        }
-        set {
-            for index in cards.indices { cards[index].isFaceUp = (index == newValue) }
-        }
-    }
-    
-    init(numberOfPairsOfCards: Int, theme: GameTheme) {
-        self.theme = theme
-        self.numberOfPairs = numberOfPairsOfCards
-        
-        if theme == .numbers {
-            let numberPairs = generateMathPairs(count: numberOfPairsOfCards)
-            for pair in numberPairs {
-                let card1 = Card(value: pair.0)
-                let card2 = Card(identifier: card1.identifier, value: pair.1)
-                cards += [card1, card2]
-            }
-        } else {
-            for _ in 0..<numberOfPairsOfCards {
-                let card = Card()
-                cards += [card, card]
-            }
-        }
-        shuffleCards()
-    }
-    
-    private func generateMathPairs(count: Int) -> [(Int, Int)] {
-        let target = GameTheme.targetSum
-        let low = max(1, target - 9)
-        let high = min(9, target - 1)
-        var availablePairs: [(Int, Int)] = []
-        for a in low...high {
-            let b = target - a
-            if a <= b { availablePairs.append((a, b)) }
-        }
-        while availablePairs.count < count {
-            let a = Int.random(in: low...high)
-            availablePairs.append((a, target - a))
-        }
-        return Array(availablePairs.shuffled().prefix(count))
+// Модель игры (MVC: Model). UIKit сюда не импортируется.
+struct Concentration {
+
+    enum MatchMode {
+        case identical      // пара — две одинаковые карты
+        case sum(Int)       // пара — две карты с заданной суммой
     }
 
-    func chooseCard(at index: Int) {
+    private(set) var cards = [Card]()
+    private(set) var score = 0
+    private(set) var flipCount = 0
+    private(set) var hintsLeft = 2
+    let mode: MatchMode
+
+    var isFinished: Bool {
+        return cards.allSatisfy { $0.isMatched }
+    }
+
+    // Вычисляемое свойство с get и set (лекция 4)
+    private var indexOfTheOneAndOnlyFaceUpCard: Int? {
+        get {
+            return cards.indices.filter { cards[$0].isFaceUp }.oneAndOnly
+        }
+        set {
+            for index in cards.indices {
+                cards[index].isFaceUp = (index == newValue)
+            }
+        }
+    }
+
+    init(numberOfPairsOfCards: Int, mode: MatchMode) {
+        assert(numberOfPairsOfCards > 0, "Concentration.init(\(numberOfPairsOfCards)): нужна хотя бы одна пара")
+        self.mode = mode
+        for pairIndex in 0..<numberOfPairsOfCards {
+            switch mode {
+            case .identical:
+                let card = Card()
+                cards += [card, card]
+            case .sum(let target):
+                let low = max(1, target - 9)
+                let high = min(9, target - 1)
+                let first = low + pairIndex % (high - low + 1)
+                cards += [Card(value: first), Card(value: target - first)]
+            }
+        }
+        cards.shuffle()
+    }
+
+    mutating func chooseCard(at index: Int) {
+        assert(cards.indices.contains(index), "Concentration.chooseCard(at: \(index)): такой карты нет")
         guard !cards[index].isMatched else { return }
-        
-        if let matchIndex = indexOfOneAndOnlyFaceUpCard, matchIndex != index {
-            if isMatch(firstIndex: matchIndex, secondIndex: index) {
+
+        if let matchIndex = indexOfTheOneAndOnlyFaceUpCard {
+            if matchIndex == index { return }
+            flipCount += 1
+            if isPair(matchIndex, index) {
                 cards[matchIndex].isMatched = true
                 cards[index].isMatched = true
-                score += 1
+                score += 2
             } else {
-                score = max(0, score - 2)
+                // штраф только за карты, которые уже видели раньше
+                if cards[index].wasSeen { score -= 1 }
+                if cards[matchIndex].wasSeen { score -= 1 }
             }
             cards[index].isFaceUp = true
+            cards[index].wasSeen = true
+            cards[matchIndex].wasSeen = true
         } else {
-            indexOfOneAndOnlyFaceUpCard = index
+            flipCount += 1
+            indexOfTheOneAndOnlyFaceUpCard = index
         }
     }
-    
-    private func isMatch(firstIndex: Int, secondIndex: Int) -> Bool {
-        if theme == .numbers { return cards[firstIndex].value + cards[secondIndex].value == GameTheme.targetSum }
-        else { return cards[firstIndex].identifier == cards[secondIndex].identifier }
-    }
-    
-    func shuffleCards() { cards.shuffle() }
-    
-    func useHint() -> [Int] {
-        guard hintsRemaining > 0 else { return [] }
-        hintsRemaining -= 1
-        score = max(0, score - 2)
-        
-        let faceUp = faceUpCardIndices
-        if faceUp.count == 1 {
-            let first = faceUp[0]
-            for i in cards.indices where i != first && !cards[i].isMatched && !cards[i].isFaceUp {
-                if isMatch(firstIndex: first, secondIndex: i) { return [first, i] }
-            }
-        } else {
-            for i in cards.indices where !cards[i].isMatched {
-                for j in (i+1)..<cards.count where !cards[j].isMatched {
-                    if isMatch(firstIndex: i, secondIndex: j) { return [i, j] }
-                }
+
+    mutating func hint() -> (Int, Int)? {
+        guard hintsLeft > 0 else { return nil }
+        let candidates = cards.indices.filter { !cards[$0].isMatched }
+        for i in candidates {
+            for j in candidates where j > i && isPair(i, j) {
+                hintsLeft -= 1
+                score -= 1
+                return (i, j)
             }
         }
-        return []
+        return nil
     }
-    
-    func text(for card: Card) -> String {
-        if theme == .numbers { return "\(card.value)" }
-        return theme.emojis[abs(card.identifier) % theme.emojis.count]
+
+    mutating func shuffle() {
+        cards.shuffle()
+    }
+
+    private func isPair(_ first: Int, _ second: Int) -> Bool {
+        switch mode {
+        case .identical:
+            return cards[first] == cards[second]
+        case .sum(let target):
+            return cards[first].value + cards[second].value == target
+        }
     }
 }
