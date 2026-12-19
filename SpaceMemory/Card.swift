@@ -1,21 +1,16 @@
 import Foundation
 
-// Модель одной карты. Две карты одной пары — это копии одной структуры
-// с одинаковым identifier (как на лекции 3).
 struct Card: Hashable {
-    var isFaceUp = false
-    var isMatched = false
-    var wasSeen = false
-    let value: Int
-    private let identifier: Int
 
-    static func == (lhs: Card, rhs: Card) -> Bool {
+    var hashValue: Int { return identifier }
+
+    static func ==(lhs: Card, rhs: Card) -> Bool {
         return lhs.identifier == rhs.identifier
     }
 
-    func hash(into hasher: inout Hasher) {
-        hasher.combine(identifier)
-    }
+    var isFaceUp = false
+    var isMatched = false
+    private var identifier: Int
 
     private static var identifierFactory = 0
 
@@ -24,8 +19,7 @@ struct Card: Hashable {
         return identifierFactory
     }
 
-    init(value: Int = 0) {
+    init() {
         self.identifier = Card.getUniqueIdentifier()
-        self.value = value
     }
 }

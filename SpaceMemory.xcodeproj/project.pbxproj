@@ -9,14 +9,11 @@
 /* Begin PBXBuildFile section */
 		1D81FBFED3A359162AA66663 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0420C7D39AEB3C455B962A93 /* AppDelegate.swift */; };
 		B67F1DA514EFCF44024290CB /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B4B8954F4C052D723E5130E /* Card.swift */; };
-		33E947868A01B36295164068 /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6377215E2BE355AD693F5DF4 /* CardView.swift */; };
 		334B11627F5163E85876D8D4 /* Concentration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52C10EE6C140178F5E28BBDA /* Concentration.swift */; };
-		399A83F85F2A249DEE71E8E7 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34EB3E8F749D4F8FE13DEDDE /* Extensions.swift */; };
-		2AEA175CD7C20303CA80E879 /* GameViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6EA6EFC2814A60CD3C30E9B /* GameViewController.swift */; };
 		3756791F6C9D59366DF72AC6 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ED4F79527F661F39576E7B2 /* SceneDelegate.swift */; };
-		98B8B1708F6675033BCEA2D7 /* SpaceColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F0742112632F048EDC4D2A0 /* SpaceColors.swift */; };
-		0EFB49ECBB8225B4192103AC /* SpaceTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5919CBF6AAB4BD01A4BA836 /* SpaceTheme.swift */; };
+		68B6CDE95F91D456A7A3F957 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1D129D3A29C16B567B6827 /* ViewController.swift */; };
 		6EEEE39B1AB4355FA617C29C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 926215B008EBBA578C8620F6 /* Assets.xcassets */; };
+		F9615E49C5AA1D2B9ABAD5D0 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 08FADC8246536DEBAC1CEA28 /* Main.storyboard */; };
 		0727C58AEE37B41C7B326369 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 962BCAB9189FB85918A748C0 /* LaunchScreen.storyboard */; };
 /* End PBXBuildFile section */
 
@@ -24,15 +21,12 @@
 		8B4DC3F4470964BD6CCFAEE2 /* SpaceMemory.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SpaceMemory.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0420C7D39AEB3C455B962A93 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		9B4B8954F4C052D723E5130E /* Card.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Card.swift; sourceTree = "<group>"; };
-		6377215E2BE355AD693F5DF4 /* CardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardView.swift; sourceTree = "<group>"; };
 		52C10EE6C140178F5E28BBDA /* Concentration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Concentration.swift; sourceTree = "<group>"; };
-		34EB3E8F749D4F8FE13DEDDE /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
-		C6EA6EFC2814A60CD3C30E9B /* GameViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameViewController.swift; sourceTree = "<group>"; };
 		3ED4F79527F661F39576E7B2 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
-		9F0742112632F048EDC4D2A0 /* SpaceColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpaceColors.swift; sourceTree = "<group>"; };
-		B5919CBF6AAB4BD01A4BA836 /* SpaceTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpaceTheme.swift; sourceTree = "<group>"; };
+		0E1D129D3A29C16B567B6827 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
 		926215B008EBBA578C8620F6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		9F21088F00333AA014284CF1 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		EF91C44D34B03E2FA2EA4575 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		BD69E47D82E914B1416E824A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -68,13 +62,10 @@
 			children = (
 				0420C7D39AEB3C455B962A93 /* AppDelegate.swift */,
 				9B4B8954F4C052D723E5130E /* Card.swift */,
-				6377215E2BE355AD693F5DF4 /* CardView.swift */,
 				52C10EE6C140178F5E28BBDA /* Concentration.swift */,
-				34EB3E8F749D4F8FE13DEDDE /* Extensions.swift */,
-				C6EA6EFC2814A60CD3C30E9B /* GameViewController.swift */,
 				3ED4F79527F661F39576E7B2 /* SceneDelegate.swift */,
-				9F0742112632F048EDC4D2A0 /* SpaceColors.swift */,
-				B5919CBF6AAB4BD01A4BA836 /* SpaceTheme.swift */,
+				0E1D129D3A29C16B567B6827 /* ViewController.swift */,
+				08FADC8246536DEBAC1CEA28 /* Main.storyboard */,
 				926215B008EBBA578C8620F6 /* Assets.xcassets */,
 				962BCAB9189FB85918A748C0 /* LaunchScreen.storyboard */,
 				BD69E47D82E914B1416E824A /* Info.plist */,
@@ -141,6 +132,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				0727C58AEE37B41C7B326369 /* LaunchScreen.storyboard in Resources */,
+				F9615E49C5AA1D2B9ABAD5D0 /* Main.storyboard in Resources */,
 				6EEEE39B1AB4355FA617C29C /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -154,13 +146,9 @@
 			files = (
 				1D81FBFED3A359162AA66663 /* AppDelegate.swift in Sources */,
 				B67F1DA514EFCF44024290CB /* Card.swift in Sources */,
-				33E947868A01B36295164068 /* CardView.swift in Sources */,
 				334B11627F5163E85876D8D4 /* Concentration.swift in Sources */,
-				399A83F85F2A249DEE71E8E7 /* Extensions.swift in Sources */,
-				2AEA175CD7C20303CA80E879 /* GameViewController.swift in Sources */,
 				3756791F6C9D59366DF72AC6 /* SceneDelegate.swift in Sources */,
-				98B8B1708F6675033BCEA2D7 /* SpaceColors.swift in Sources */,
-				0EFB49ECBB8225B4192103AC /* SpaceTheme.swift in Sources */,
+				68B6CDE95F91D456A7A3F957 /* ViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -173,6 +161,14 @@
 				9F21088F00333AA014284CF1 /* Base */,
 			);
 			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		08FADC8246536DEBAC1CEA28 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				EF91C44D34B03E2FA2EA4575 /* Base */,
+			);
+			name = Main.storyboard;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */
@@ -234,6 +230,7 @@
 				INFOPLIST_FILE = SpaceMemory/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -261,6 +258,7 @@
 				INFOPLIST_FILE = SpaceMemory/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
