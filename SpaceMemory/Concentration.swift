@@ -3,6 +3,7 @@ import Foundation
 struct Concentration {
 
     private(set) var cards = [Card]()
+    private(set) var score = 0
 
     private var indexOfTheOneAndOnlyFaceUpCard: Int? {
         get {
@@ -23,6 +24,9 @@ struct Concentration {
                 if cards[matchIndex] == cards[index] {
                     cards[matchIndex].isMatched = true
                     cards[index].isMatched = true
+                    score += 2
+                } else {
+                    score -= 1
                 }
                 cards[index].isFaceUp = true
             } else {
@@ -40,6 +44,22 @@ struct Concentration {
             cards += [card, card]
         }
         cards.shuffle()
+    }
+
+    mutating func shuffle() {
+        cards.shuffle()
+    }
+
+    // подсказка: индексы двух ещё не найденных парных карт (стоит 1 очко)
+    mutating func hint() -> [Int] {
+        let candidates = cards.indices.filter { !cards[$0].isMatched }
+        for first in candidates {
+            if let second = candidates.first(where: { $0 != first && cards[$0] == cards[first] }) {
+                score -= 1
+                return [first, second]
+            }
+        }
+        return []
     }
 }
 

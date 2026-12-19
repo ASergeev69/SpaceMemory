@@ -30,6 +30,8 @@ class ViewController: UIViewController {
         }
     }
 
+    @IBOutlet private weak var scoreLabel: UILabel!
+
     @IBOutlet private var cardButtons: [UIButton]!
 
     // MARK: - Actions
@@ -47,14 +49,34 @@ class ViewController: UIViewController {
     @IBAction private func touchNewGame(_ sender: UIButton) {
         game = Concentration(numberOfPairsOfCards: numberOfPairsOfCards)
         flipCount = 0
-        emojiChoices = allEmoji
+        emojiChoices = themes[themes.count.arc4random]
         emoji = [Card: String]()
         updateViewFromModel()
+    }
+
+    @IBAction private func touchShuffle(_ sender: UIButton) {
+        game.shuffle()
+        updateViewFromModel()
+    }
+
+    @IBAction private func touchHint(_ sender: UIButton) {
+        let hintIndices = game.hint()
+        for index in hintIndices {
+            let button = cardButtons[index]
+            button.setTitle(emoji(for: game.cards[index]), for: UIControl.State.normal)
+            button.backgroundColor = UIColor.white
+        }
+        scoreLabel.text = "Score: \(game.score)"
+        // через секунду возвращаем экран к состоянию модели
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
+            self?.updateViewFromModel()
+        }
     }
 
     // MARK: - View Update
 
     private func updateViewFromModel() {
+        scoreLabel.text = "Score: \(game.score)"
         for index in cardButtons.indices {
             let button = cardButtons[index]
             let card = game.cards[index]
@@ -88,8 +110,9 @@ class ViewController: UIViewController {
         return emoji[card] ?? "?"
     }
 
-    private let allEmoji = "🚀🌍🪐🌙⭐️☄️🛸👽"
-    private lazy var emojiChoices = allEmoji
+    // темы карт: при каждой новой игре выбирается случайная
+    private let themes = ["🚀🌍🪐🌙⭐️☄️🛸👽", "☀️🌧️⛈️🌈❄️🌪️☁️⚡️", "🐶🐱🐭🐹🐰🦊🐻🐼"]
+    private lazy var emojiChoices = themes[0]
     private var emoji = [Card: String]()
 }
 
