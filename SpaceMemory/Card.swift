@@ -10,6 +10,7 @@ struct Card: Hashable {
 
     var isFaceUp = false
     var isMatched = false
+    private(set) var value: Int     // число на карте (нужно только для темы «Цифры»)
     private var identifier: Int
 
     private static var identifierFactory = 0
@@ -19,7 +20,8 @@ struct Card: Hashable {
         return identifierFactory
     }
 
-    init() {
+    init(value: Int = 0) {
         self.identifier = Card.getUniqueIdentifier()
+        self.value = value
     }
 }

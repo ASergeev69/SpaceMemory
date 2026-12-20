@@ -4,15 +4,9 @@ class ViewController: UIViewController {
 
     // MARK: - Model
 
-    private lazy var game = Concentration(numberOfPairsOfCards: numberOfPairsOfCards)
-
-    // MARK: - Computed Properties
-
-    var numberOfPairsOfCards: Int {
-        get {
-            return (cardButtons.count + 1) / 2
-        }
-    }
+    private var theme = Theme.space
+    private var numberOfPairsOfCards = 8
+    private lazy var game = Concentration(numberOfPairsOfCards: numberOfPairsOfCards, targetSum: theme.targetSum)
 
     // MARK: - Properties
 
@@ -21,6 +15,10 @@ class ViewController: UIViewController {
             updateFlipCountLabel()
         }
     }
+
+    private var cardButtons = [UIButton]()
+    private let cardBackColor = UIColor.purple
+    private let cardFaceColor = UIColor.white
 
     // MARK: - Outlets
 
@@ -31,32 +29,56 @@ class ViewController: UIViewController {
     }
 
     @IBOutlet private weak var scoreLabel: UILabel!
+    @IBOutlet private weak var hintButton: UIButton!
+    @IBOutlet private weak var cardsStackView: UIStackView!
 
-    @IBOutlet private var cardButtons: [UIButton]!
+    // MARK: - Lifecycle
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        startNewGame()
+    }
 
     // MARK: - Actions
 
     @IBAction private func touchCard(_ sender: UIButton) {
-        flipCount += 1
-        if let cardNumber = cardButtons.firstIndex(of: sender) {
-            game.chooseCard(at: cardNumber)
-            updateViewFromModel()
-        } else {
+        guard let cardNumber = cardButtons.firstIndex(of: sender) else {
             print("choosen card was not in cardButtons")
+            return
+        }
+        let card = game.cards[cardNumber]
+        guard !card.isFaceUp, !card.isMatched, !game.isWaitingForFlipDown else { return }
+
+        flipCount += 1
+        game.chooseCard(at: cardNumber)
+        updateViewFromModel()
+
+        if game.isWaitingForFlipDown {
+            // две разные карты: показываем их полторы секунды и закрываем
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
+                self?.game.flipDownUnmatched()
+                self?.updateViewFromModel()
+            }
+        } else if game.isFinished {
+            showWinAlert()
         }
     }
 
     @IBAction private func touchNewGame(_ sender: UIButton) {
-        game = Concentration(numberOfPairsOfCards: numberOfPairsOfCards)
-        flipCount = 0
-        emojiChoices = themes[themes.count.arc4random]
-        emoji = [Card: String]()
-        updateViewFromModel()
+        guard let settings = storyboard?.instantiateViewController(withIdentifier: "Settings") as? SettingsViewController else { return }
+        settings.onStartGame = { [weak self] theme, pairs in
+            self?.theme = theme
+            self?.numberOfPairsOfCards = pairs
+            self?.startNewGame()
+        }
+        present(settings, animated: true)
     }
 
     @IBAction private func touchShuffle(_ sender: UIButton) {
-        game.shuffle()
-        updateViewFromModel()
+        UIView.transition(with: cardsStackView, duration: 0.3, options: .transitionFlipFromLeft) {
+            self.game.shuffle()
+            self.updateViewFromModel()
+        }
     }
 
     @IBAction private func touchHint(_ sender: UIButton) {
@@ -64,28 +86,79 @@ class ViewController: UIViewController {
         for index in hintIndices {
             let button = cardButtons[index]
             button.setTitle(emoji(for: game.cards[index]), for: UIControl.State.normal)
-            button.backgroundColor = UIColor.white
+            button.backgroundColor = cardFaceColor
         }
         scoreLabel.text = "Score: \(game.score)"
-        // через секунду возвращаем экран к состоянию модели
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
+        hintButton.isEnabled = game.hintsLeft > 0
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
             self?.updateViewFromModel()
         }
+    }
+
+    // MARK: - Game
+
+    private func startNewGame() {
+        game = Concentration(numberOfPairsOfCards: numberOfPairsOfCards, targetSum: theme.targetSum)
+        flipCount = 0
+        emojiChoices = theme.emoji
+        emoji = [Card: String]()
+        createCardButtons()
+        updateViewFromModel()
+    }
+
+    // карты создаются кодом, потому что их число выбирается в настройках
+    private func createCardButtons() {
+        cardsStackView.arrangedSubviews.forEach { $0.removeFromSuperview() }
+        cardButtons.removeAll()
+
+        let columns = 4
+        let rows = (game.cards.count + columns - 1) / columns
+        for _ in 0..<rows {
+            let rowStackView = UIStackView()
+            rowStackView.axis = .horizontal
+            rowStackView.distribution = .fillEqually
+            rowStackView.spacing = cardsStackView.spacing
+            for _ in 0..<columns {
+                let button = UIButton(type: .system)
+                button.backgroundColor = cardBackColor
+                button.layer.cornerRadius = 14
+                button.titleLabel?.font = UIFont.systemFont(ofSize: numberOfPairsOfCards > 12 ? 30 : 40)
+                button.setTitleColor(UIColor.black, for: UIControl.State.normal)
+                button.addTarget(self, action: #selector(touchCard(_:)), for: .touchUpInside)
+                rowStackView.addArrangedSubview(button)
+                cardButtons.append(button)
+            }
+            cardsStackView.addArrangedSubview(rowStackView)
+        }
+    }
+
+    private func showWinAlert() {
+        let alert = UIAlertController(title: "Победа! 🚀",
+                                      message: "Ходов: \(flipCount)\nОчки: \(game.score)",
+                                      preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "Ещё раз", style: .default) { [weak self] _ in
+            self?.startNewGame()
+        })
+        present(alert, animated: true)
     }
 
     // MARK: - View Update
 
     private func updateViewFromModel() {
         scoreLabel.text = "Score: \(game.score)"
+        hintButton.isEnabled = game.hintsLeft > 0
+        hintButton.alpha = game.hintsLeft > 0 ? 1.0 : 0.5
+
         for index in cardButtons.indices {
             let button = cardButtons[index]
             let card = game.cards[index]
-            if card.isFaceUp {
+            if card.isFaceUp || card.isMatched {
                 button.setTitle(emoji(for: card), for: UIControl.State.normal)
-                button.backgroundColor = UIColor.white
+                button.backgroundColor = card.isMatched ? UIColor.clear : cardFaceColor
+                button.setTitleColor(card.isMatched ? UIColor.white : UIColor.black, for: UIControl.State.normal)
             } else {
                 button.setTitle("", for: UIControl.State.normal)
-                button.backgroundColor = card.isMatched ? UIColor.clear : UIColor.purple
+                button.backgroundColor = cardBackColor
             }
         }
     }
@@ -96,12 +169,15 @@ class ViewController: UIViewController {
             .strokeColor: UIColor.yellow
         ]
         let attributedString = NSAttributedString(string: "Flips: \(flipCount)", attributes: attributes)
-        flipCountLabel.attributedText = attributedString
+        flipCountLabel?.attributedText = attributedString
     }
 
     // MARK: - Emoji
 
     private func emoji(for card: Card) -> String {
+        if theme.targetSum != nil {
+            return "\(card.value)"
+        }
         if emoji[card] == nil, emojiChoices.count > 0 {
             let randomStringIndex = emojiChoices.index(emojiChoices.startIndex,
                                                        offsetBy: emojiChoices.count.arc4random)
@@ -110,9 +186,7 @@ class ViewController: UIViewController {
         return emoji[card] ?? "?"
     }
 
-    // темы карт: при каждой новой игре выбирается случайная
-    private let themes = ["🚀🌍🪐🌙⭐️☄️🛸👽", "☀️🌧️⛈️🌈❄️🌪️☁️⚡️", "🐶🐱🐭🐹🐰🦊🐻🐼"]
-    private lazy var emojiChoices = themes[0]
+    private var emojiChoices = ""
     private var emoji = [Card: String]()
 }
 

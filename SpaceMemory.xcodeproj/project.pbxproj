@@ -11,6 +11,8 @@
 		B67F1DA514EFCF44024290CB /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B4B8954F4C052D723E5130E /* Card.swift */; };
 		334B11627F5163E85876D8D4 /* Concentration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52C10EE6C140178F5E28BBDA /* Concentration.swift */; };
 		3756791F6C9D59366DF72AC6 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ED4F79527F661F39576E7B2 /* SceneDelegate.swift */; };
+		523D9DE1F01BCABBAB7A7F7D /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAC4612667EF29C69DBDCD7 /* SettingsViewController.swift */; };
+		A55376DB9A850FBEC27D5DCD /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72E5D15B542CECD5967F2F27 /* Theme.swift */; };
 		68B6CDE95F91D456A7A3F957 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1D129D3A29C16B567B6827 /* ViewController.swift */; };
 		6EEEE39B1AB4355FA617C29C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 926215B008EBBA578C8620F6 /* Assets.xcassets */; };
 		F9615E49C5AA1D2B9ABAD5D0 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 08FADC8246536DEBAC1CEA28 /* Main.storyboard */; };
@@ -23,6 +25,8 @@
 		9B4B8954F4C052D723E5130E /* Card.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Card.swift; sourceTree = "<group>"; };
 		52C10EE6C140178F5E28BBDA /* Concentration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Concentration.swift; sourceTree = "<group>"; };
 		3ED4F79527F661F39576E7B2 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		AAAC4612667EF29C69DBDCD7 /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
+		72E5D15B542CECD5967F2F27 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		0E1D129D3A29C16B567B6827 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
 		926215B008EBBA578C8620F6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		9F21088F00333AA014284CF1 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
@@ -64,6 +68,8 @@
 				9B4B8954F4C052D723E5130E /* Card.swift */,
 				52C10EE6C140178F5E28BBDA /* Concentration.swift */,
 				3ED4F79527F661F39576E7B2 /* SceneDelegate.swift */,
+				AAAC4612667EF29C69DBDCD7 /* SettingsViewController.swift */,
+				72E5D15B542CECD5967F2F27 /* Theme.swift */,
 				0E1D129D3A29C16B567B6827 /* ViewController.swift */,
 				08FADC8246536DEBAC1CEA28 /* Main.storyboard */,
 				926215B008EBBA578C8620F6 /* Assets.xcassets */,
@@ -148,6 +154,8 @@
 				B67F1DA514EFCF44024290CB /* Card.swift in Sources */,
 				334B11627F5163E85876D8D4 /* Concentration.swift in Sources */,
 				3756791F6C9D59366DF72AC6 /* SceneDelegate.swift in Sources */,
+				523D9DE1F01BCABBAB7A7F7D /* SettingsViewController.swift in Sources */,
+				A55376DB9A850FBEC27D5DCD /* Theme.swift in Sources */,
 				68B6CDE95F91D456A7A3F957 /* ViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
